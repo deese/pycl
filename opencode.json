@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+  "references": {
+    "prompts": {
+      "path": "prompts",
+      "description": "System prompt variants for forensic analysis (moderator_audit, incident_report, quick_triage)"
+    },
+    "rules": {
+      "path": "rules",
+      "description": "Channel rules files (e.g. IG rules.md) for moderation compliance checks"
+    }
+  },
+  "instructions": ["README.md", "PLAN.md"]
+}

@@ -1,0 +1,7 @@
+pycl/
+.env
+.cache/
+cache/
+.claude/
+.opencode/
+.serena/

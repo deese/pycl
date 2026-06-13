@@ -1,0 +1,2 @@
+[console_scripts]
+pycl = pycl.cli:main
