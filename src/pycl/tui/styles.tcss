@@ -1,0 +1,318 @@
+/* Main layout */
+Screen {
+    background: $background;
+    layers: base overlay;
+}
+
+#workspace {
+    height: 1fr;
+    min-height: 20;
+    layout: horizontal;
+}
+
+/* ── Transcript ─────────────────────────────────── */
+TranscriptPanel {
+    width: 3fr;
+    border: round $primary;
+    min-width: 40;
+    layout: vertical;
+}
+
+#transcript-scroll {
+    height: 1fr;
+    scrollbar-gutter: stable;
+}
+
+.transcript-line {
+    padding: 0 1;
+}
+
+/* ── Filter bar ─────────────────────────────────────────────────────── */
+#filter-bar {
+    height: 4;
+    layout: horizontal;
+    border-top: solid $primary-darken-2;
+    padding: 0 1;
+    display: none;
+}
+
+/* ── Search bar ─────────────────────────────────────────────────────── */
+#search-bar {
+    height: 4;
+    layout: horizontal;
+    border-top: solid $primary-darken-2;
+    padding: 0 1;
+    display: none;
+}
+
+.bar-label {
+    width: 8;
+    color: $secondary;
+    text-style: bold;
+}
+
+#filter-input, #search-input {
+    width: 1fr;
+}
+
+.match-count {
+    width: 8;
+    color: $warning;
+    text-align: right;
+}
+
+.nav-btn {
+    width: 3;
+    min-width: 3;
+    height: 1;
+    border: none;
+    background: transparent;
+    color: $secondary;
+}
+
+/* ── Sidebar ─────────────────────────────────────── */
+SidebarPanel {
+    width: 22;
+    min-width: 18;
+    max-width: 28;
+    border: round $primary;
+    layout: vertical;
+}
+
+#identity-section {
+    height: 1fr;
+    min-height: 8;
+    layout: vertical;
+}
+
+#identity-header {
+    padding: 0 1;
+    background: $primary-darken-2;
+    text-style: bold;
+    height: 1;
+}
+
+#identity-list {
+    height: 1fr;
+}
+
+IdentityRow {
+    height: 1;
+    layout: horizontal;
+    padding: 0 1;
+}
+
+IdentityRow:hover {
+    background: $primary-darken-3;
+}
+
+.nick-color-dot {
+    width: 2;
+}
+
+.nick-label {
+    width: 1fr;
+}
+
+.nick-toggle {
+    width: 3;
+    min-width: 3;
+}
+
+#suggestion-section {
+    height: auto;
+    max-height: 14;
+    border-top: solid $primary-darken-2;
+    layout: vertical;
+}
+
+#suggestion-header {
+    padding: 0 1;
+    background: $primary-darken-2;
+    text-style: bold;
+    height: 1;
+}
+
+#suggestion-list {
+    height: auto;
+    max-height: 12;
+}
+
+SuggestionRow {
+    height: 1;
+    layout: horizontal;
+    padding: 0 1;
+}
+
+SuggestionRow:hover {
+    background: $primary-darken-3;
+}
+
+.sug-label {
+    width: 1fr;
+}
+
+.sug-btn {
+    min-width: 3;
+    width: 3;
+    height: 1;
+    border: none;
+    background: transparent;
+}
+
+.sug-accept {
+    color: $success;
+}
+
+.sug-discard {
+    color: $error;
+}
+
+/* ── Bottom panel ───────────────────────────────── */
+BottomPanel {
+    /* Height is managed dynamically from Python (chat_height reactive).
+       Fallback here is rarely hit — app.on_mount() always sets it. */
+    height: 13;
+    border: round $primary;
+    layout: horizontal;
+}
+
+#sentiment-section {
+    width: 22;
+    min-width: 16;
+    padding: 1;
+    border-right: solid $primary-darken-2;
+    layout: vertical;
+}
+
+#sentiment-title {
+    text-style: bold;
+    color: $secondary;
+    height: 1;
+}
+
+.sentiment-row {
+    height: 1;
+}
+
+#chat-section {
+    width: 1fr;
+    layout: vertical;
+}
+
+#chat-log {
+    height: 1fr;
+    min-height: 5;
+    padding: 0 1;
+}
+
+#thinking-row {
+    height: 1;
+    layout: horizontal;
+    padding: 0 1;
+    display: none;
+}
+
+#spinner {
+    width: 4;
+    height: 1;
+}
+
+#thinking-label {
+    height: 1;
+    color: $warning;
+    text-style: italic;
+}
+
+#chat-input-row {
+    height: 3;
+    layout: horizontal;
+    padding: 0 1;
+}
+
+#chat-input {
+    width: 1fr;
+}
+
+#analyze-btn {
+    width: 12;
+    margin-left: 1;
+}
+
+/* ── Prompt selector modal ───────────────────────── */
+PromptSelector {
+    align: center middle;
+    layer: overlay;
+}
+
+#ps-dialog {
+    width: 74;
+    height: 32;
+    border: round $accent;
+    padding: 1 2;
+    background: $surface;
+    layout: vertical;
+}
+
+#ps-title {
+    text-style: bold;
+    color: $accent;
+    height: 1;
+    margin-bottom: 1;
+}
+
+#ps-list {
+    height: 10;
+    border: solid $primary-darken-2;
+    margin-bottom: 1;
+}
+
+#ps-preview {
+    height: 14;
+    border: solid $primary-darken-3;
+    padding: 0 1;
+    color: $secondary;
+    overflow-y: auto;
+}
+
+#ps-hint {
+    height: 1;
+    color: $secondary;
+    text-align: center;
+    margin-top: 1;
+}
+
+/* ── Add-nick dialog ─────────────────────────────── */
+AddNickDialog {
+    align: center middle;
+    layer: overlay;
+}
+
+#dialog-box {
+    width: 50;
+    height: 9;
+    border: round $accent;
+    padding: 1 2;
+    background: $surface;
+    layout: vertical;
+}
+
+#dialog-title {
+    text-style: bold;
+    height: 1;
+    margin-bottom: 1;
+}
+
+#nick-input {
+    height: 3;
+}
+
+#dialog-buttons {
+    height: 3;
+    layout: horizontal;
+    align: right middle;
+}
+
+#btn-ok {
+    margin-left: 1;
+}
