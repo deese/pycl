@@ -5,3 +5,5 @@ cache/
 .claude/
 .opencode/
 .serena/
+uv.lock
+*.pyc

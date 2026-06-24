@@ -1,3 +1,4 @@
+README.md
 pyproject.toml
 src/pycl/__init__.py
 src/pycl/cache.py

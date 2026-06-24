@@ -10,7 +10,7 @@ dependencies = [
     "textual>=0.59",
     "httpx>=0.27",
     "python-dotenv>=1.0",
-    "pyrg @ file:///D:/devel/pyrg",
+    "pyrg @ git+https://github.com/deese/pyrg",
 ]
 
 [project.optional-dependencies]
